@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saivishal Manchikatla | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Geist:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#464555",
+                    "primary-container": "#4f46e5",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "surface-variant": "#2d3449",
+                    "on-tertiary": "#003640",
+                    "inverse-on-surface": "#283044",
+                    "secondary": "#d0bcff",
+                    "surface-bright": "#31394d",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#001f26",
+                    "on-tertiary-container": "#93e8ff",
+                    "on-secondary-fixed": "#23005c",
+                    "on-primary-fixed": "#0f0069",
+                    "on-secondary": "#3c0091",
+                    "on-surface-variant": "#c7c4d8",
+                    "outline": "#918fa1",
+                    "surface-container-lowest": "#060e20",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-surface": "#dae2fd",
+                    "on-primary": "#1d00a5",
+                    "inverse-surface": "#dae2fd",
+                    "secondary-container": "#571bc1",
+                    "primary": "#c3c0ff",
+                    "secondary-fixed": "#e9ddff",
+                    "tertiary-fixed": "#acedff",
+                    "primary-fixed": "#e2dfff",
+                    "on-secondary-container": "#c4abff",
+                    "surface-container-low": "#131b2e",
+                    "surface-dim": "#0b1326",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "inverse-primary": "#4d44e3",
+                    "surface-tint": "#c3c0ff",
+                    "tertiary": "#4cd7f6",
+                    "background": "#0b1326",
+                    "surface": "#0b1326",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container": "#171f33",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "surface-container-high": "#222a3d",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "on-background": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "tertiary-container": "#006a7c",
+                    "surface-container-highest": "#2d3449"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "xs": "8px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "mono-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "mono-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.1);
+        }
+        
+        /* Interactive Glow Effect */
+        .interactive-glow::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle 150px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(79, 70, 229, 0.15), transparent 80%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .interactive-glow:hover::before {
+            opacity: 1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #c3c0ff, #4cd7f6, #d0bcff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-hero {
+            background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.1), transparent);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #4f46e5, #06b6d4, #8b5cf6);
+        }
+        .scroll-progress {
+            height: 3px;
+            background: #06B6D4;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating { animation: float 3s ease-in-out infinite; }
+        
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .floating, .scroll-progress {
+                transition: none !important;
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            #hero-canvas { display: none; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary/30">
+<div class="scroll-progress" id="progress"></div>
+<!-- Navigation -->
+<nav class="bg-surface/10 backdrop-blur-xl border-b border-white/10 docked full-width top-0 sticky z-50 shadow-primary/10 shadow-xl">
+<div class="flex justify-between items-center px-gutter py-sm max-w-container-max mx-auto w-full">
+<div class="font-headline-lg text-primary tracking-tighter font-black">Saivishal M.</div>
+<div class="hidden md:flex gap-md items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md nav-link" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md nav-link" href="#experience">Experience</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md nav-link" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md nav-link" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md nav-link" href="#contact">Contact</a>
+<button class="bg-primary-container text-on-primary-container px-md py-xs rounded-full font-label-md hover:scale-105 transition-transform">Resume</button>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors" data-icon="dark_mode">dark_mode</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors" data-icon="terminal">terminal</span>
+<button class="md:hidden material-symbols-outlined" id="menu-toggle">menu</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-[921px] flex items-center overflow-hidden bg-gradient-hero px-gutter">
+<canvas id="hero-canvas"></canvas>
+<!-- Background Tech Circles -->
+<div class="absolute top-1/4 right-0 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 left-0 w-80 h-80 bg-tertiary/10 blur-[100px] rounded-full"></div>
+<div class="max-w-container-max mx-auto w-full grid md:grid-cols-2 items-center gap-xl relative z-10">
+<div class="space-y-md">
+<div class="inline-block px-sm py-xs glass rounded-full text-primary font-mono-sm uppercase tracking-widest">
+                    Available for New Opportunities
+                </div>
+<h1 class="font-display-lg-mobile md:text-display-lg font-black leading-tight">
+                    SAIVISHAL<br/>
+<span class="text-gradient">MANCHIKATLA</span>
+</h1>
+<p class="font-headline-lg text-on-surface-variant max-w-xl">
+                    IT Recruiter | AI Data Annotation Specialist | Python Enthusiast
+                </p>
+<p class="font-body-lg text-on-surface-variant/80 max-w-lg">
+                    Results-driven IT Recruitment Professional with over 2 years of experience. Currently expanding expertise in Python, AI, and emerging technologies to bridge human talent with machine intelligence.
+                </p>
+<div class="flex flex-wrap gap-sm pt-md">
+<button class="bg-primary text-on-primary px-xl py-md rounded-xl font-bold hover:shadow-[0_0_20px_rgba(195,192,255,0.4)] transition-all">Download Resume</button>
+<button class="border border-primary text-primary px-xl py-md rounded-xl font-bold hover:bg-primary/5 transition-all">LinkedIn Profile</button>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="glass p-sm rounded-3xl relative overflow-hidden group">
+<img alt="Tech Innovation" class="rounded-2xl transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0" data-alt="A sophisticated close-up of a high-tech computer server with glowing blue and purple fiber optic cables. The environment is dark and futuristic, emphasizing data flow and connectivity. The lighting is low-key with vibrant neon accents reflecting off metallic surfaces, creating a professional and innovative tech aesthetic consistent with the deep navy and indigo theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0heZqzSeg-yeFqTEzFUCZN2QGPCCzVbQ9pR8RUjb2qpatfSkTx84MHroioG6EWtyUIaqbELDl4P-2nFw0e3Ser68h05oGH-svq1eZgGG4K3HZrT3IS8vwVSI0huXREGORANXaIuyLu-qg_4LTGI6RRTyLTszG0qdX-Wqi2u_2o1SqGedswYlGVl3hkGf22WR5XpFSUXzYfIgf7sDeTCBWfS8BPOK9G8A_Y5bXrc8mx9vzLW-9uZQcXo55T0ekZT9tm4SvJ1DB144"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Stats / About Section -->
+<section class="py-xl px-gutter max-w-container-max mx-auto reveal" id="about">
+<div class="grid md:grid-cols-3 gap-md mb-xl">
+<div class="glass p-lg rounded-3xl text-center interactive-glow">
+<div class="font-display-lg text-primary mb-base counter" data-target="2">0</div>
+<div class="font-label-md uppercase tracking-widest text-on-surface-variant">Years Experience</div>
+</div>
+<div class="glass p-lg rounded-3xl text-center interactive-glow">
+<div class="font-display-lg text-tertiary mb-base counter" data-target="3">0</div>
+<div class="font-label-md uppercase tracking-widest text-on-surface-variant">Global Domains</div>
+</div>
+<div class="glass p-lg rounded-3xl text-center interactive-glow">
+<div class="font-display-lg text-secondary mb-base counter" data-target="500">0</div>
+<div class="font-label-md uppercase tracking-widest text-on-surface-variant">Candidates Placed</div>
+</div>
+</div>
+<div class="glass p-xl rounded-3xl relative">
+<h2 class="font-headline-xl mb-md">Who Am I?</h2>
+<div class="grid md:grid-cols-2 gap-xl">
+<div class="space-y-md font-body-lg text-on-surface-variant">
+<p>I am a versatile professional blending the art of human capital management with the precision of technical data science. With a solid foundation in JNTUH's B.Tech program, I've navigated the complex landscapes of UK, EU, and US IT recruitment markets.</p>
+<p>Beyond talent acquisition, I am deeply involved in the AI revolution, contributing to data annotation and dataset refinement while mastering Python to automate recruitment workflows and develop intelligent solutions.</p>
+</div>
+<div class="space-y-sm">
+<div class="p-md glass rounded-2xl flex items-center gap-md interactive-glow">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+<div class="relative z-10">
+<div class="font-bold">Interdisciplinary Approach</div>
+<div class="text-sm text-on-surface-variant">Combining Recruitment, AI, and Python.</div>
+</div>
+</div>
+<div class="p-md glass rounded-2xl flex items-center gap-md interactive-glow">
+<span class="material-symbols-outlined text-tertiary" data-icon="public">public</span>
+<div class="relative z-10">
+<div class="font-bold">Global Market Expertise</div>
+<div class="text-sm text-on-surface-variant">Fluent in UK, EU, and US recruitment compliance.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="py-xl bg-surface-container-lowest/50 reveal" id="experience">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-xl text-center mb-xl">Professional Journey</h2>
+<div class="relative">
+<!-- Timeline Line -->
+<div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 timeline-line opacity-30 hidden md:block"></div>
+<div class="space-y-lg">
+<!-- Item 1 -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-md relative">
+<div class="md:w-1/2 md:text-right md:pr-xl">
+<div class="glass p-md rounded-2xl inline-block mb-sm">
+<span class="text-primary font-bold">Mar 2025 - Present</span>
+</div>
+<h3 class="font-headline-lg">Cloutone Technologies</h3>
+<p class="text-on-surface-variant">Domestic &amp; UK/EU Recruiter + AI Dataset Specialist</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary shadow-[0_0_15px_#4f46e5] relative z-10 hidden md:block"></div>
+<div class="md:w-1/2 md:pl-xl">
+<ul class="space-y-sm text-on-surface-variant list-disc list-inside">
+<li>Leading end-to-end recruitment for EU/UK tech roles.</li>
+<li>Contributing to high-quality AI data annotation and prompt engineering.</li>
+<li>Optimizing candidate pipelines using custom Python scripts.</li>
+</ul>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col md:flex-row-reverse items-center justify-center gap-md relative">
+<div class="md:w-1/2 md:text-left md:pl-xl">
+<div class="glass p-md rounded-2xl inline-block mb-sm">
+<span class="text-tertiary font-bold">Aug 2024 - Mar 2025</span>
+</div>
+<h3 class="font-headline-lg">Adroit People</h3>
+<p class="text-on-surface-variant">UK/EU IT Recruiter</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-tertiary shadow-[0_0_15px_#06b6d4] relative z-10 hidden md:block"></div>
+<div class="md:w-1/2 md:pr-xl md:text-right">
+<ul class="space-y-sm text-on-surface-variant list-disc md:list-none">
+<li>Managed specialized roles for the European financial tech sector.</li>
+<li>Expertly handled IR35 compliance and UK labor laws.</li>
+<li>Enhanced sourcing efficiency by 25% through Boolean mastery.</li>
+</ul>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-md relative">
+<div class="md:w-1/2 md:text-right md:pr-xl">
+<div class="glass p-md rounded-2xl inline-block mb-sm">
+<span class="text-secondary font-bold">Jan 2023 - Jul 2024</span>
+</div>
+<h3 class="font-headline-lg">Logic Planet</h3>
+<p class="text-on-surface-variant">US IT Bench Sales Specialist</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-secondary shadow-[0_0_15px_#d0bcff] relative z-10 hidden md:block"></div>
+<div class="md:w-1/2 md:pl-xl">
+<ul class="space-y-sm text-on-surface-variant list-disc list-inside">
+<li>Expertise in H1B, C2C, and W2 contract negotiations.</li>
+<li>Cultivated prime vendor relationships across North America.</li>
+<li>Consistently met placement targets for diverse tech stacks.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-xl px-gutter max-w-container-max mx-auto reveal" id="skills">
+<h2 class="font-headline-xl text-center mb-xl">The Skill Arsenal</h2>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Recruitment -->
+<div class="glass p-lg rounded-3xl hover:-translate-y-2 transition-transform interactive-glow">
+<span class="material-symbols-outlined text-4xl text-primary mb-md relative z-10" data-icon="groups">groups</span>
+<h3 class="font-headline-lg mb-sm relative z-10">Recruitment</h3>
+<div class="flex flex-wrap gap-xs relative z-10">
+<span class="bg-primary/10 text-primary border border-primary/20 px-xs py-base rounded-lg text-xs">UK/EU/US Laws</span>
+<span class="bg-primary/10 text-primary border border-primary/20 px-xs py-base rounded-lg text-xs">Sourcing</span>
+<span class="bg-primary/10 text-primary border border-primary/20 px-xs py-base rounded-lg text-xs">ATS/CRM</span>
+</div>
+</div>
+<!-- Technical -->
+<div class="glass p-lg rounded-3xl hover:-translate-y-2 transition-transform interactive-glow">
+<span class="material-symbols-outlined text-4xl text-tertiary mb-md relative z-10" data-icon="code">code</span>
+<h3 class="font-headline-lg mb-sm relative z-10">Technical</h3>
+<div class="flex flex-wrap gap-xs relative z-10">
+<span class="bg-tertiary/10 text-tertiary border border-tertiary/20 px-xs py-base rounded-lg text-xs">Python</span>
+<span class="bg-tertiary/10 text-tertiary border border-tertiary/20 px-xs py-base rounded-lg text-xs">Web Scraping</span>
+<span class="bg-tertiary/10 text-tertiary border border-tertiary/20 px-xs py-base rounded-lg text-xs">SQL</span>
+</div>
+</div>
+<!-- AI & Data -->
+<div class="glass p-lg rounded-3xl hover:-translate-y-2 transition-transform interactive-glow">
+<span class="material-symbols-outlined text-4xl text-secondary mb-md relative z-10" data-icon="psychology">psychology</span>
+<h3 class="font-headline-lg mb-sm relative z-10">AI &amp; Data</h3>
+<div class="flex flex-wrap gap-xs relative z-10">
+<span class="bg-secondary/10 text-secondary border border-secondary/20 px-xs py-base rounded-lg text-xs">Annotation</span>
+<span class="bg-secondary/10 text-secondary border border-secondary/20 px-xs py-base rounded-lg text-xs">NLP Prompting</span>
+<span class="bg-secondary/10 text-secondary border border-secondary/20 px-xs py-base rounded-lg text-xs">Data Mining</span>
+</div>
+</div>
+<!-- Languages -->
+<div class="glass p-lg rounded-3xl hover:-translate-y-2 transition-transform interactive-glow">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-md relative z-10" data-icon="translate">translate</span>
+<h3 class="font-headline-lg mb-sm relative z-10">Communication</h3>
+<div class="flex flex-wrap gap-xs relative z-10">
+<span class="bg-white/5 text-white border border-white/10 px-xs py-base rounded-lg text-xs">English</span>
+<span class="bg-white/5 text-white border border-white/10 px-xs py-base rounded-lg text-xs">Hindi</span>
+<span class="bg-white/5 text-white border border-white/10 px-xs py-base rounded-lg text-xs">Telugu</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-xl bg-surface-container-low reveal" id="projects">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-xl mb-xl">Innovative Projects</h2>
+<div class="grid md:grid-cols-3 gap-lg">
+<!-- Project 1 -->
+<div class="group relative">
+<div class="glass overflow-hidden rounded-3xl h-full flex flex-col interactive-glow">
+<img alt="AI Annotation" class="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An artistic representation of a neural network with glowing interconnected nodes and lines in cyan and purple. The style is abstract and clean, floating in a dark void. Light trails signify data processing speed and intelligence. The overall feel is futuristic and precise, reflecting a high-end AI research aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANo1CCzCsIcuQHR7Fty9BBqP4JIJxFPmws_sTiMPYyAS6xAuIhfONBm6IHKkE-mz-SCQJsqOKOgZBCPi9rLhVKo2cLOVqMdwwh0Q9NU5KvJdHbmgYxau3vad2bFjfuMN8ZegXIBU1riMAUfcqHkyUASFDb5tKz1oslpDSCxEvgLeyUalfbWz8RnMbLEh3V_3lu0zXNtSq0u55gFtlF8CwtJHXm4aZMZsGi-ijBnKOiaC9BBPKhsUyeipAjt4i8tZ6rE8dIISKNxGA"/>
+<div class="p-lg relative z-10">
+<h4 class="font-headline-lg mb-sm">AI Data Annotation</h4>
+<p class="text-on-surface-variant mb-md">Refining datasets for machine learning models, ensuring high-fidelity labels and prompt-response accuracy.</p>
+<span class="text-primary font-bold inline-flex items-center gap-base">View Case Study <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative">
+<div class="glass overflow-hidden rounded-3xl h-full flex flex-col interactive-glow">
+<img alt="Recruitment Automation" class="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A clean, minimalist dashboard UI with glowing charts and data visualizations. The interface uses a dark navy background with neon cyan and purple accents. It depicts automated recruitment workflows, candidate scoring metrics, and efficiency graphs. The scene is brightened by soft volumetric lighting emanating from the screen elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr-DTXDaneV6yp2mvBYavGnNHb7wjRK4vpnz4NVn8s2V0E4CFEoBWKQjahKpPFH8H7lrzWdBvSG0-sLqe_rSl9BksZnFdlyXP2Qsfa_BQartsgb2e-KoNUuQUnM8xFJKdW2XKQ51MrdjLPxOhKRX7QsUC-YiZLcjJKCTHTeMrPsTKheH4j7SVfkbkSZ-DbPSUKg0StUITzRKzT86psU1aaWIarQClomVwyijiq6EYPCGztiatGt3yGXMeidjSK0QWfqJ1-AKZzzEQ"/>
+<div class="p-lg relative z-10">
+<h4 class="font-headline-lg mb-sm">Recruitment Automation</h4>
+<p class="text-on-surface-variant mb-md">Python-based scripts for automated candidate screening and profile extraction from major job boards.</p>
+<span class="text-primary font-bold inline-flex items-center gap-base">Explore Repo <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="group relative">
+<div class="glass overflow-hidden rounded-3xl h-full flex flex-col interactive-glow">
+<img alt="Python Learning" class="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sleek, macro shot of a computer monitor displaying Python code with vibrant syntax highlighting in indigo, cyan, and violet. The workspace is dark and focused, with a shallow depth of field. Soft purple ambient light spills onto a modern desk setup, conveying a sense of deep technical mastery and focused development." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0g4UfB93IKhTbZrky5vQd2IKlwFRvm3mtbN_TFZj92o0Pz9ifslvlIv7NSRtbWvoW54-es4Ghg2E22rCvNkAh35DA97fIYfvgFt-xeSFQ40PgZvmwb4h2L6N_2_ipufipczU9J-DRDv0ceSK_yiJVxtZf17elOqihIxo6pqxnBvz2GuFrQG9xbIaYA7bObm5I_d0xDk6fuYqclmZojbQZxLEe4FzBQqzIuRCo2XrInOX4mRuTO3M13LxFTHNR_alrhbUnNe-F9LA"/>
+<div class="p-lg relative z-10">
+<h4 class="font-headline-lg mb-sm">Python Portfolio</h4>
+<p class="text-on-surface-variant mb-md">A collection of algorithms and web scrapers built during continuous technical upskilling.</p>
+<span class="text-primary font-bold inline-flex items-center gap-base">Learn More <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Education & Certs -->
+<section class="py-xl px-gutter max-w-container-max mx-auto reveal">
+<div class="grid md:grid-cols-2 gap-xl">
+<div>
+<h2 class="font-headline-xl mb-xl">Education</h2>
+<div class="space-y-md">
+<div class="glass p-md rounded-2xl border-l-4 border-primary interactive-glow">
+<div class="font-label-md text-primary mb-xs relative z-10">B.Tech - JNTUH</div>
+<div class="font-headline-lg relative z-10">Bachelor of Technology</div>
+<p class="text-on-surface-variant text-sm relative z-10">Focus on Engineering and Computer Science foundations.</p>
+</div>
+<div class="glass p-md rounded-2xl border-l-4 border-tertiary interactive-glow">
+<div class="font-label-md text-tertiary mb-xs relative z-10">Intermediate</div>
+<div class="font-headline-lg relative z-10">MPC Stream</div>
+<p class="text-on-surface-variant text-sm relative z-10">Advanced Physics, Mathematics, and Chemistry.</p>
+</div>
+</div>
+</div>
+<div>
+<h2 class="font-headline-xl mb-xl">Certifications</h2>
+<div class="grid grid-cols-2 gap-md">
+<div class="glass p-md rounded-2xl text-center group interactive-glow">
+<span class="material-symbols-outlined text-4xl text-primary mb-sm block group-hover:scale-110 transition-transform relative z-10" data-icon="verified">verified</span>
+<div class="font-bold relative z-10">Python for DS</div>
+<div class="text-xs text-on-surface-variant relative z-10">Cognitive Class</div>
+</div>
+<div class="glass p-md rounded-2xl text-center group interactive-glow">
+<span class="material-symbols-outlined text-4xl text-tertiary mb-sm block group-hover:scale-110 transition-transform relative z-10" data-icon="travel_explore">travel_explore</span>
+<div class="font-bold relative z-10">Software Eng.</div>
+<div class="text-xs text-on-surface-variant relative z-10">Skyscanner</div>
+</div>
+<div class="glass p-md rounded-2xl text-center group interactive-glow">
+<span class="material-symbols-outlined text-4xl text-secondary mb-sm block group-hover:scale-110 transition-transform relative z-10" data-icon="analytics">analytics</span>
+<div class="font-bold relative z-10">Tech Strategy</div>
+<div class="text-xs text-on-surface-variant relative z-10">Deloitte</div>
+</div>
+<div class="glass p-md rounded-2xl text-center group interactive-glow">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-sm block group-hover:scale-110 transition-transform relative z-10" data-icon="school">school</span>
+<div class="font-bold relative z-10">IT Foundations</div>
+<div class="text-xs text-on-surface-variant relative z-10">Professional Course</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Future Vision -->
+<section class="py-xl px-gutter relative overflow-hidden reveal">
+<div class="max-w-[800px] mx-auto text-center relative z-10">
+<h2 class="font-display-lg-mobile md:text-headline-xl mb-md">Future Vision</h2>
+<div class="glass p-xl rounded-3xl">
+<p class="font-body-lg text-on-surface-variant italic leading-relaxed">
+                    "My goal is to transcend traditional recruitment by leveraging AI and automation to create more equitable, efficient, and data-driven hiring processes. I envision a future where my dual expertise in human intelligence and machine learning builds the teams that solve tomorrow's biggest challenges."
+                </p>
+<div class="mt-lg flex justify-center gap-md">
+<div class="w-12 h-1 bg-primary rounded-full"></div>
+<div class="w-12 h-1 bg-tertiary rounded-full"></div>
+<div class="w-12 h-1 bg-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Decorative Glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[150px] rounded-full pointer-events-none"></div>
+</section>
+<!-- Contact Section -->
+<section class="py-xl px-gutter max-w-container-max mx-auto reveal" id="contact">
+<div class="grid md:grid-cols-2 gap-xl">
+<div>
+<h2 class="font-headline-xl mb-md">Let's Connect</h2>
+<p class="text-on-surface-variant mb-xl font-body-lg">Interested in a collaboration or looking for a talent partner with a technical edge? Reach out via the form or my social channels.</p>
+<div class="space-y-md">
+<div class="flex items-center gap-md p-md glass rounded-2xl interactive-glow">
+<span class="material-symbols-outlined text-primary relative z-10" data-icon="mail">mail</span>
+<div class="relative z-10">
+<div class="text-xs text-on-surface-variant uppercase font-bold">Email Me</div>
+<div class="font-bold">saivishal.manchikatla@gmail.com</div>
+</div>
+</div>
+<div class="flex items-center gap-md p-md glass rounded-2xl interactive-glow">
+<span class="material-symbols-outlined text-tertiary relative z-10" data-icon="call">call</span>
+<div class="relative z-10">
+<div class="text-xs text-on-surface-variant uppercase font-bold">Call Me</div>
+<div class="font-bold">+91 8019480365</div>
+</div>
+</div>
+<div class="flex items-center gap-md p-md glass rounded-2xl interactive-glow">
+<span class="material-symbols-outlined text-secondary relative z-10" data-icon="location_on">location_on</span>
+<div class="relative z-10">
+<div class="text-xs text-on-surface-variant uppercase font-bold">Location</div>
+<div class="font-bold">Hyderabad, India</div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass p-xl rounded-3xl interactive-glow">
+<form class="space-y-md relative z-10">
+<div class="space-y-xs">
+<label class="font-label-md">Full Name</label>
+<input class="w-full bg-surface-container-high border-white/10 rounded-xl focus:ring-primary focus:border-primary px-md py-sm" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md">Email Address</label>
+<input class="w-full bg-surface-container-high border-white/10 rounded-xl focus:ring-primary focus:border-primary px-md py-sm" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md">Message</label>
+<textarea class="w-full bg-surface-container-high border-white/10 rounded-xl focus:ring-primary focus:border-primary px-md py-sm" placeholder="How can I help you?" rows="4"></textarea>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-tertiary text-on-primary py-md rounded-xl font-bold hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] transition-all">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5 py-xl mt-xl full-width">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto w-full">
+<div class="font-headline-xl text-primary mb-md md:mb-0">Saivishal M.</div>
+<div class="flex gap-md mb-md md:mb-0">
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-300" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-300" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-300" href="#">Twitter</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-300" href="#">Email</a>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant">© 2024 Saivishal Manchikatla. Engineered for Innovation.</div>
+</div>
+</footer>
+<!-- Floating Socials -->
+<div class="fixed bottom-md right-md flex flex-col gap-sm z-50">
+<a class="w-12 h-12 glass rounded-full flex items-center justify-center text-primary hover:bg-primary/10 transition-colors floating shadow-lg" href="https://linkedin.com" target="_blank">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+<a class="w-12 h-12 glass rounded-full flex items-center justify-center text-tertiary hover:bg-tertiary/10 transition-colors floating shadow-lg" href="https://github.com" style="animation-delay: 0.5s" target="_blank">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</a>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Hero Canvas Particle System
+    const canvas = document.getElementById('hero-canvas');
+    if (canvas && window.innerWidth > 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['#4F46E5', '#06B6D4'];
+
+        function initCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(195, 192, 255, ${0.1 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initCanvas();
+        for (let i = 0; i < 60; i++) particles.push(new Particle());
+        animateParticles();
+        window.addEventListener('resize', initCanvas);
+    }
+
+    // 2. Scroll Reveal & Smooth Scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 3. Scroll Progress
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progress").style.width = scrolled + "%";
+    });
+
+    // 4. Animated Stats Counter
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = parseInt(entry.target.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        entry.target.innerText = target + (target > 10 ? '+' : '+');
+                        clearInterval(timer);
+                    } else {
+                        entry.target.innerText = Math.ceil(current);
+                    }
+                }, 20);
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => statsObserver.observe(el));
+
+    // 5. Skill Card Hover Glow
+    document.querySelectorAll('.interactive-glow').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    // Mobile Menu Toggle
+    const toggle = document.getElementById('menu-toggle');
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            alert('Navigation is optimized for desktop and mobile scrolling.');
+        });
+    }
+});
+</script>
+</body></html>
